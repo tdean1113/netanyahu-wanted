@@ -7,7 +7,7 @@ export default function Landing() {
     applySeo({
       title: 'Medal Art Mint — ICC Arrest Warrant Medal | Netanyahu Wanted',
       description:
-        'Limited edition ICC Arrest Warrant Issued commemorative medal by Medal Art Mint. A$280 including A$140 donation to humanitarian organisations. Free postage. Edition of 1000.',
+        'Limited edition ICC Arrest Warrant Issued documentative medal by Medal Art Mint. A$280 including A$140 donation to humanitarian organisations. Free postage. Edition of 1000.',
       path: '/',
     })
   }, [])
@@ -18,7 +18,7 @@ export default function Landing() {
         <Link to="/shop" className="block">
           <img
             src="/images/obverse.png"
-            alt="Bronze ICC Arrest Warrant Issued commemorative medal, obverse — Medal Art Mint Netanyahu Wanted edition"
+            alt="Bronze ICC Arrest Warrant Issued documentative medal, obverse — Medal Art Mint Netanyahu Wanted edition"
             className="mx-auto w-full max-w-sm rounded-md transition-opacity hover:opacity-90"
           />
         </Link>
@@ -29,7 +29,7 @@ export default function Landing() {
           NETANYAHU WANTED
         </h1>
         <p className="mt-3 text-sm text-white/70">
-          ICC Arrest Warrant Issued commemorative medal — limited edition of
+          ICC Arrest Warrant Issued documentative medal — limited edition of
           1000
         </p>
         <Link
