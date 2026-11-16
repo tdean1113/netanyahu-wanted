@@ -459,52 +459,73 @@ export default function Shop() {
                     </button>
                   </div>
                 </div>
-                <a
-                  href="https://www.instagram.com/icc_arrest_warrant/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-link hover:underline"
-                  aria-label="Instagram @icc_arrest_warrant"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    className="h-7 w-7 shrink-0"
+                <div className="flex flex-col items-end gap-2">
+                  <a
+                    href="https://www.facebook.com/profile.php?id=61595913044150"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm text-link hover:underline"
+                    aria-label="Facebook ICC Arrest Warrant"
                   >
-                    <defs>
-                      <radialGradient
-                        id="ig-cam-gradient"
-                        cx="30%"
-                        cy="107%"
-                        r="150%"
-                      >
-                        <stop offset="0%" stopColor="#fdf497" />
-                        <stop offset="5%" stopColor="#fdf497" />
-                        <stop offset="45%" stopColor="#fd5949" />
-                        <stop offset="60%" stopColor="#d6249f" />
-                        <stop offset="90%" stopColor="#285AEB" />
-                      </radialGradient>
-                    </defs>
-                    <rect
-                      x="2"
-                      y="2"
-                      width="20"
-                      height="20"
-                      rx="5"
-                      fill="url(#ig-cam-gradient)"
-                    />
-                    <circle
-                      cx="12"
-                      cy="12"
-                      r="4.2"
-                      fill="none"
-                      stroke="#fff"
-                      strokeWidth="1.8"
-                    />
-                    <circle cx="17.2" cy="6.8" r="1.15" fill="#fff" />
-                  </svg>
-                  @icc_arrest_warrant
-                </a>
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      className="h-7 w-7 shrink-0"
+                    >
+                      <path
+                        fill="#1877F2"
+                        d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05v-2.66c0-3.03 1.79-4.7 4.53-4.7 1.31 0 2.69.24 2.69.24v2.97h-1.51c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"
+                      />
+                    </svg>
+                    Facebook
+                  </a>
+                  <a
+                    href="https://www.instagram.com/icc_arrest_warrant/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm text-link hover:underline"
+                    aria-label="Instagram @icc_arrest_warrant"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      className="h-7 w-7 shrink-0"
+                    >
+                      <defs>
+                        <radialGradient
+                          id="ig-cam-gradient"
+                          cx="30%"
+                          cy="107%"
+                          r="150%"
+                        >
+                          <stop offset="0%" stopColor="#fdf497" />
+                          <stop offset="5%" stopColor="#fdf497" />
+                          <stop offset="45%" stopColor="#fd5949" />
+                          <stop offset="60%" stopColor="#d6249f" />
+                          <stop offset="90%" stopColor="#285AEB" />
+                        </radialGradient>
+                      </defs>
+                      <rect
+                        x="2"
+                        y="2"
+                        width="20"
+                        height="20"
+                        rx="5"
+                        fill="url(#ig-cam-gradient)"
+                      />
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="4.2"
+                        fill="none"
+                        stroke="#fff"
+                        strokeWidth="1.8"
+                      />
+                      <circle cx="17.2" cy="6.8" r="1.15" fill="#fff" />
+                    </svg>
+                    @icc_arrest_warrant
+                  </a>
+                </div>
               </div>
 
               <div>
