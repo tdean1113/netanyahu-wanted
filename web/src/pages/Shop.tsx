@@ -139,7 +139,10 @@ export default function Shop() {
         setRemaining(data.remaining)
       })
       .catch(() => {
-        /* Hide the tally until Square stock is known. */
+        /* Hide the tally until Square stock is known. Still allow Buy now. */
+        setError(
+          'Stock count could not be loaded. You can still try Buy now — checkout will confirm availability.',
+        )
       })
     getDonationTotal()
       .then((data) => {
@@ -225,8 +228,7 @@ export default function Shop() {
   }
 
   async function handleBuy() {
-    if (remaining == null) return
-    if (remaining <= 0) {
+    if (remaining != null && remaining <= 0) {
       setError('Sold out')
       return
     }
