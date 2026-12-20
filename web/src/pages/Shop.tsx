@@ -139,7 +139,10 @@ export default function Shop() {
         setRemaining(data.remaining)
       })
       .catch(() => {
-        /* Hide the tally until Square stock is known. */
+        /* Hide the tally until Square stock is known. Still allow Buy now. */
+        setError(
+          'Stock count could not be loaded. You can still try Buy now — checkout will confirm availability.',
+        )
       })
     getDonationTotal()
       .then((data) => {
@@ -225,8 +228,7 @@ export default function Shop() {
   }
 
   async function handleBuy() {
-    if (remaining == null) return
-    if (remaining <= 0) {
+    if (remaining != null && remaining <= 0) {
       setError('Sold out')
       return
     }
@@ -372,6 +374,20 @@ export default function Shop() {
                 The struck medal is published by Medal Art Mint Australia and
                 supplied in a presentation case and individually numbered from an
                 edition of {EDITION_SIZE}.
+              </p>
+              <p className="rounded-xl border border-amber-400 bg-amber-50 p-4 text-sm leading-6 text-ink">
+                Unfortunately the website is experiencing an issue with the Buy
+                Now button and is not live therefore you cannot purchase any
+                medals via the website. If you wish to purchase or wish to be
+                notified when the website will be operational again please email
+                me at{' '}
+                <a
+                  href="mailto:netanyahuwanted@gmail.com"
+                  className="font-medium text-link hover:underline"
+                >
+                  netanyahuwanted@gmail.com
+                </a>
+                .
               </p>
             </div>
 
