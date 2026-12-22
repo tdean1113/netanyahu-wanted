@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import SiteFooter from '../components/SiteFooter'
+import OutageNotice from '../components/OutageNotice'
 import {
   createCheckout,
   getDonationTotal,
   getInventory,
+  isApiReachable,
+  isCheckoutUnavailableError,
   isRestrictedInAppBrowser,
   startCheckoutViaNavigation,
 } from '../lib/api'
@@ -82,6 +85,7 @@ function recipientsToDonations(
 
 export default function Shop() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const navigate = useNavigate()
   const [galleryIndex, setGalleryIndex] = useState<number | null>(null)
   const [qty, setQty] = useState(1)
   const [recipients, setRecipients] = useState<Array<DonationOrgId | null>>([
@@ -245,9 +249,19 @@ export default function Shop() {
       if (donations[org.id] > 0) payload[org.id] = donations[org.id]
     }
 
-    // Instagram / Facebook in-app browsers often block cross-origin fetch ("Load failed").
-    // Use a top-level form POST → redirect instead.
+    function showOutageNotice() {
+      navigate('/unavailable')
+    }
+
+    // Instagram / Facebook in-app browsers often block cross-origin fetch.
+    // Only POST to the API when it is actually up — otherwise Cloud Run
+    // shows a bare 503 page.
     if (isRestrictedInAppBrowser()) {
+      const apiUp = await isApiReachable()
+      if (!apiUp) {
+        showOutageNotice()
+        return
+      }
       startCheckoutViaNavigation(qty, payload)
       return
     }
@@ -258,9 +272,8 @@ export default function Shop() {
     } catch (err) {
       const message =
         err instanceof Error ? err.message : 'Checkout is unavailable right now.'
-      // Fallback for other WebViews that fail fetch the same way
-      if (/load failed|failed to fetch|networkerror/i.test(message)) {
-        startCheckoutViaNavigation(qty, payload)
+      if (isCheckoutUnavailableError(message)) {
+        showOutageNotice()
         return
       }
       setError(message)
@@ -375,21 +388,7 @@ export default function Shop() {
                 supplied in a presentation case and individually numbered from an
                 edition of {EDITION_SIZE}.
               </p>
-              <div className="rounded-xl border border-amber-400 bg-amber-50 p-4 text-sm leading-6 text-ink">
-                <p>
-                  Unfortunately the website is experiencing an issue with the Buy
-                  Now button and is not live therefore you cannot purchase any
-                  medals via the website. If you wish to purchase or wish to be
-                  notified when the website will be operational again please
-                  email me at netanyahuwanted@gmail.com.
-                </p>
-                <a
-                  href="mailto:netanyahuwanted@gmail.com"
-                  className="mt-3 inline-flex items-center justify-center rounded-md bg-navy px-5 py-3 font-semibold text-white underline decoration-2 underline-offset-2"
-                >
-                  netanyahuwanted@gmail.com
-                </a>
-              </div>
+              <OutageNotice />
             </div>
 
             <div className="space-y-6 rounded-2xl border border-line bg-panel p-5 sm:p-6">
