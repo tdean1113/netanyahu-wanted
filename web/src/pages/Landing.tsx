@@ -43,21 +43,21 @@ export default function Landing() {
           Unfortunately the website is experiencing an issue with the Buy Now
           button and is not live therefore you cannot purchase any medals via
           the website. If you wish to purchase or wish to be notified when the
-          website will be operational again please email me at{' '}
-          <a
-            href="mailto:netanyahuwanted@gmail.com"
-            className="font-medium underline-offset-2 hover:underline"
-            style={{ color: '#e8b07a' }}
-          >
-            netanyahuwanted@gmail.com
-          </a>
-          .
+          website will be operational again please email me at
+          netanyahuwanted@gmail.com.
         </p>
+        <a
+          href="mailto:netanyahuwanted@gmail.com"
+          className="mt-4 inline-flex items-center justify-center rounded-md px-8 py-4 text-sm font-semibold underline decoration-2 underline-offset-2"
+          style={{ backgroundColor: '#e8b07a', color: '#1a1a1a' }}
+        >
+          netanyahuwanted@gmail.com
+        </a>
         <p className="mt-6 text-sm text-white/60">
           Contact{' '}
           <a
             href="mailto:info@netanyahuwanted.com"
-            className="underline-offset-2 hover:underline"
+            className="underline decoration-2 underline-offset-2"
             style={{ color: '#a45d2f' }}
           >
             info@netanyahuwanted.com
