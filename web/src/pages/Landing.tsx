@@ -39,7 +39,21 @@ export default function Landing() {
         >
           Enter Here
         </Link>
-        <p className="mt-8 text-sm text-white/60">
+        <p className="mt-8 text-sm leading-6 text-amber-100/90">
+          Unfortunately the website is experiencing an issue with the Buy Now
+          button and is not live therefore you cannot purchase any medals via
+          the website. If you wish to purchase or wish to be notified when the
+          website will be operational again please email me at{' '}
+          <a
+            href="mailto:netanyahuwanted@gmail.com"
+            className="font-medium underline-offset-2 hover:underline"
+            style={{ color: '#e8b07a' }}
+          >
+            netanyahuwanted@gmail.com
+          </a>
+          .
+        </p>
+        <p className="mt-6 text-sm text-white/60">
           Contact{' '}
           <a
             href="mailto:info@netanyahuwanted.com"
