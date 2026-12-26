@@ -6,6 +6,7 @@ import {
 } from './confirmationLock.js'
 import {
   DONATION_ORGS,
+  ALLOCATED_OUTSIDE_SQUARE,
   EDITION_SIZE,
   HALF_PRICE_CENTS,
   MAX_QTY,
@@ -128,7 +129,10 @@ export async function getInventory(): Promise<InventorySnapshot> {
     }
   }
 
-  const remaining = Math.max(0, Math.min(EDITION_SIZE, inStock))
+  const remaining = Math.max(
+    0,
+    Math.min(EDITION_SIZE, inStock - ALLOCATED_OUTSIDE_SQUARE),
+  )
   return {
     remaining,
     sold: EDITION_SIZE - remaining,
