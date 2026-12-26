@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import SiteFooter from '../components/SiteFooter'
-import OutageNotice from '../components/OutageNotice'
 import {
   createCheckout,
   getDonationTotal,
@@ -388,7 +387,6 @@ export default function Shop() {
                 supplied in a presentation case and individually numbered from an
                 edition of {EDITION_SIZE}.
               </p>
-              <OutageNotice />
             </div>
 
             <div className="space-y-6 rounded-2xl border border-line bg-panel p-5 sm:p-6">
