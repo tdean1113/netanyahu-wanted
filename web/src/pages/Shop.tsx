@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import SiteFooter from '../components/SiteFooter'
 import {
-  createCheckout,
+  createCheckoutWithRetry,
   getDonationTotal,
   getInventory,
   isApiReachable,
-  isCheckoutUnavailableError,
   isRestrictedInAppBrowser,
   startCheckoutViaNavigation,
 } from '../lib/api'
@@ -84,7 +83,6 @@ function recipientsToDonations(
 
 export default function Shop() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const navigate = useNavigate()
   const [galleryIndex, setGalleryIndex] = useState<number | null>(null)
   const [qty, setQty] = useState(1)
   const [recipients, setRecipients] = useState<Array<DonationOrgId | null>>([
@@ -248,17 +246,12 @@ export default function Shop() {
       if (donations[org.id] > 0) payload[org.id] = donations[org.id]
     }
 
-    function showOutageNotice() {
-      navigate('/unavailable')
-    }
-
     // Instagram / Facebook in-app browsers often block cross-origin fetch.
-    // Only POST to the API when it is actually up — otherwise Cloud Run
-    // shows a bare 503 page.
     if (isRestrictedInAppBrowser()) {
       const apiUp = await isApiReachable()
       if (!apiUp) {
-        showOutageNotice()
+        setError('Checkout is waking up. Wait a few seconds and tap Buy Now again.')
+        setBusy(false)
         return
       }
       startCheckoutViaNavigation(qty, payload)
@@ -266,15 +259,11 @@ export default function Shop() {
     }
 
     try {
-      const { url } = await createCheckout(qty, payload)
+      const { url } = await createCheckoutWithRetry(qty, payload)
       window.location.href = url
     } catch (err) {
       const message =
         err instanceof Error ? err.message : 'Checkout is unavailable right now.'
-      if (isCheckoutUnavailableError(message)) {
-        showOutageNotice()
-        return
-      }
       setError(message)
       setBusy(false)
     }

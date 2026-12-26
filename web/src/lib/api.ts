@@ -74,6 +74,35 @@ export function createCheckout(
   })
 }
 
+function isTransientCheckoutFailure(message: string) {
+  return /503|502|504|failed to fetch|load failed|networkerror|not available yet/i.test(
+    message,
+  )
+}
+
+async function sleep(ms: number) {
+  await new Promise((resolve) => setTimeout(resolve, ms))
+}
+
+/** Retry Cloud Run cold-start 503s instead of sending the shopper to /unavailable. */
+export async function createCheckoutWithRetry(
+  quantity: number,
+  donations: Partial<Record<DonationOrgId, number>>,
+) {
+  let lastError: unknown
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      return await createCheckout(quantity, donations)
+    } catch (err) {
+      lastError = err
+      const message = err instanceof Error ? err.message : String(err)
+      if (attempt === 4 || !isTransientCheckoutFailure(message)) throw err
+      await sleep(1500 * attempt)
+    }
+  }
+  throw lastError
+}
+
 /** Top-level navigation checkout — works in Instagram / in-app browsers where fetch fails. */
 export function startCheckoutViaNavigation(
   quantity: number,
@@ -113,12 +142,16 @@ export function isCheckoutUnavailableError(message: string) {
 
 export async function isApiReachable() {
   if (!API_BASE) return false
-  try {
-    const res = await fetch(`${API_BASE}/health`, { cache: 'no-store' })
-    return res.ok
-  } catch {
-    return false
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const res = await fetch(`${API_BASE}/health`, { cache: 'no-store' })
+      if (res.ok) return true
+    } catch {
+      /* Cloud Run cold start */
+    }
+    await sleep(1500 * attempt)
   }
+  return false
 }
 
 
