@@ -134,12 +134,6 @@ export function isRestrictedInAppBrowser() {
   return /Instagram|FBAN|FBAV|Line\//i.test(ua)
 }
 
-export function isCheckoutUnavailableError(message: string) {
-  return /503|502|500|504|failed to fetch|load failed|networkerror|unavailable|checkout failed/i.test(
-    message,
-  )
-}
-
 export async function isApiReachable() {
   if (!API_BASE) return false
   for (let attempt = 1; attempt <= 4; attempt++) {
