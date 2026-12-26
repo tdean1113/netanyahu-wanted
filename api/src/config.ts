@@ -36,8 +36,6 @@ export const DONATION_ORGS: Record<
 export const ORG_IDS = Object.keys(DONATION_ORGS) as DonationOrgId[]
 
 export const EDITION_SIZE = 1000
-/** Medals allocated outside Square (gifts). Counted on the shop tally. */
-export const ALLOCATED_OUTSIDE_SQUARE = 2
 export const UNIT_PRICE_CENTS = 28_000
 export const HALF_PRICE_CENTS = 14_000
 export const MAX_QTY = 10
